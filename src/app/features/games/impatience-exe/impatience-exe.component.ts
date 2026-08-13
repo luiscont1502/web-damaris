@@ -1,4 +1,4 @@
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, OnDestroy, inject, output, signal } from '@angular/core';
 import { GameButtonComponent } from '../../../shared/components/game-button.component';
 import { GameService } from '../../../core/services/game.service';
 
@@ -37,12 +37,15 @@ import { GameService } from '../../../core/services/game.service';
       </main>
     </div>
   </section>` })
-export class ImpatienceExeComponent {
+export class ImpatienceExeComponent implements OnDestroy {
   private game = inject(GameService); completed = output<void>(); phase = signal(0); timer = signal(10); message = signal(''); buttonX = signal(35); buttonY = signal(45); roachX = signal(20); roachY = signal(30); impatient = false; escapes = 0; phases = Array.from({ length: 4 }); jaaas = Array.from({length: 14}, () => ({ x: Math.random()*85, y: Math.random()*85 })); private interval: ReturnType<typeof setInterval>;
+  private nextTimer?: ReturnType<typeof setTimeout>;
+  private transitioning = false;
   constructor() { this.interval = setInterval(() => { if (this.phase() === 0 && this.timer() > 3) this.timer.update(v => v - 1); if (this.phase() === 0 && this.timer() === 3) this.message.set('Damaris sí esperó... increíble.'); if (this.phase() === 2) { this.roachX.set(Math.random()*78); this.roachY.set(Math.random()*78); } }, 1000); }
   pressWait(): void { if (this.timer() > 3) { this.impatient = true; this.message.set('IMPACIENCIA DETECTADA 😂'); } else this.next('Nivel de paciencia: crítico.'); }
   escapeButton(): void { this.escapes++; if (this.escapes < 4) { this.buttonX.set(Math.random()*65); this.buttonY.set(Math.random()*70); this.message.set('Paciencia bajo ataque.'); } else this.next('Cargando fase cucaracha...'); }
   catchRoach(): void { this.next('Cucaracha derrotada ✓ miedo todavía sospechoso.'); }
-  next(msg: string): void { this.message.set(msg); setTimeout(() => { this.phase.update(v => v + 1); if (this.phase() === 3) this.message.set('Patrón de humor detectado'); }, 900); }
+  next(msg: string): void { if (this.transitioning || this.phase() >= this.phases.length - 1) return; this.transitioning = true; this.message.set(msg); this.nextTimer = setTimeout(() => { this.phase.update(v => Math.min(v + 1, this.phases.length - 1)); this.transitioning = false; if (this.phase() === 3) this.message.set('Patrón de humor detectado'); }, 900); }
   finish(): void { clearInterval(this.interval); this.game.completeWorld(5, { impatienceDetected: this.impatient }); this.completed.emit(); }
+  ngOnDestroy(): void { clearInterval(this.interval); if (this.nextTimer) clearTimeout(this.nextTimer); }
 }
