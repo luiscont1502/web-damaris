@@ -1,0 +1,75 @@
+<main class="results-screen birthday-screen">
+  <app-confetti [show]="phase() !== 'loading'"></app-confetti>
+
+  <section class="results-stack">
+    @if (phase() === 'loading') {
+      <div class="results-card results-loading animate-fade-in">
+        <div>ACTUALIZACIÓN COMPLETA ✓</div>
+      </div>
+    }
+
+    @if (phase() === 'stats' || phase() === 'message' || phase() === 'final') {
+      <div class="results-hero results-card animate-scale-in">
+        <div class="results-badge">ESTADO: LEGENDARIA 👑</div>
+        <h1>DAMARIS</h1>
+        <strong>NIVEL 28</strong>
+        <p>FELIZ CUMPLEAÑOS 28, DAMARIS 🎂</p>
+      </div>
+    }
+
+    @if (phase() === 'stats' || phase() === 'message' || phase() === 'final') {
+      <div class="results-card results-report animate-slide-up">
+        <h2>REPORTE FINAL</h2>
+        <div class="results-rows">
+          <div><span>🧠 CÓDIGO 28</span><b>{{ gameService.brainScore() }}%</b></div>
+          <div><span>👀 MEMORIA FLASH</span><b>{{ gameService.memoryScore() }}%</b></div>
+          <div><span>🎬 UNIVERSO DAMARIS</span><b>{{ gameService.cultureScore() }} / 5</b></div>
+          <div><span>⚡ CONTRA EL RELOJ</span><b>{{ gameService.averageReactionTime() }}s PROM.</b></div>
+          <div><span>😂 IMPACIENCIA.EXE</span><b>{{ gameService.impatienceDetected() ? 'IMPACIENCIA DETECTADA' : 'SUPERADO' }}</b></div>
+          <div><span>🎰 RULETA 28</span><b>{{ gameService.roulettePoints() }} PUNTOS EXTRA</b></div>
+          <div><span>👑 VERIFICACIÓN FINAL</span><b>{{ gameService.bossCompleted() ? 'APROBADA' : 'PENDIENTE' }}</b></div>
+        </div>
+        <div class="final-score">
+          <span>PUNTAJE FINAL</span>
+          <strong>{{ gameService.score() }}</strong>
+        </div>
+      </div>
+    }
+
+    @if (phase() === 'message' || phase() === 'final') {
+      <div class="results-card player-analysis animate-slide-up">
+        <h2>ANÁLISIS DE JUGADORA</h2>
+        <p>NOMBRE: <span>DAMARIS</span></p>
+        <p>PROFESIÓN: <span>PARAMÉDICA 🚑</span></p>
+        <p>COMPETITIVIDAD: <span>██████████ 100%</span></p>
+        <p>PACIENCIA: <span>██░░░░░░░░ 20%</span></p>
+        <p>MEMORIA: <span>████████░░</span></p>
+        <p>HABILIDAD CON CAFÉ: <span>██████████</span></p>
+        <p>RESISTENCIA A CUCARACHAS: <span>█░░░░░░░░░</span></p>
+        <p>HUMOR: <span>JAAAA / 10</span></p>
+        <p>NIVEL ACTUAL: <span>28 👑</span></p>
+      </div>
+    }
+
+    @if (phase() === 'final') {
+      <div class="birthday-popup-overlay animate-fade-in">
+        <div class="sparkle-field" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="birthday-popup animate-scale-in">
+          <div class="closing-emoji">🎂 👑 💜</div>
+          <h2>¡Feliz cumpleaños,<br>Damaris!</h2>
+          <p>Que este Nivel 28 venga lleno de amor, viajes, café, risas, bendiciones y momentos inolvidables.</p>
+          <strong>Hoy la protagonista eres tú.</strong>
+
+          <div class="results-actions">
+            <app-game-button [label]="'RECLAMAR NIVEL 28 👑'" [variant]="'mixed'" [glow]="true" (clicked)="goToWorlds()"></app-game-button>
+            <app-game-button label="JUGAR OTRA VEZ" variant="glass" (clicked)="playAgain()"></app-game-button>
+          </div>
+        </div>
+      </div>
+    }
+  </section>
+</main>

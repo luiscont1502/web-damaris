@@ -1,0 +1,20 @@
+<div class="game-route-shell">
+  <app-game-hud
+    [score]="gameService.score()"
+    [lives]="gameService.lives()"
+    [streak]="gameService.streak()"
+    [currentChallenge]="worldId()"
+    [totalChallenges]="7"
+    [timeLeft]="0"
+  ></app-game-hud>
+
+  @switch (worldId()) {
+    @case (1) { <app-code-28 (completed)="onWorldCompleted()"></app-code-28> }
+    @case (2) { <app-flash-memory (completed)="onWorldCompleted()"></app-flash-memory> }
+    @case (3) { <app-damaris-universe (completed)="onWorldCompleted()"></app-damaris-universe> }
+    @case (4) { <app-beat-the-clock (completed)="onWorldCompleted()"></app-beat-the-clock> }
+    @case (5) { <app-impatience-exe (completed)="onWorldCompleted()"></app-impatience-exe> }
+    @case (6) { <app-roulette-28 (completed)="onWorldCompleted()"></app-roulette-28> }
+    @case (7) { <app-final-verification (completed)="onWorldCompleted()"></app-final-verification> }
+  }
+</div>

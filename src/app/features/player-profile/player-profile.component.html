@@ -1,0 +1,33 @@
+<main class="mobile-page profile-page">
+  <section class="profile-card" [class.animate-slide-down]="visible()">
+    <div class="profile-header">
+      <div class="app-pill">REPORTE DE CUMPLEAÑOS</div>
+      <h1>Perfil De La Reina</h1>
+      <p>Damaris está entrando al Nivel 28 con modo legendario activado.</p>
+    </div>
+
+    <div class="avatar-ring">
+      <div class="avatar-face">👑</div>
+    </div>
+
+    <div class="stats-list">
+      @for (stat of stats; track stat.label) {
+        <article class="stat-card" [style.animation-delay.ms]="180 + $index * 70">
+          <div class="stat-row">
+            <span>{{ stat.label }}</span>
+            <strong>{{ stat.value }}</strong>
+          </div>
+          @if (stat.bar !== undefined) {
+            <div class="stat-track">
+              <div class="stat-fill" [style.width.%]="stat.bar"></div>
+            </div>
+          }
+        </article>
+      }
+    </div>
+
+    <div class="profile-actions">
+      <app-game-button [label]="'VAMOS A LA FIESTA'" [variant]="'mixed'" [glow]="true" (clicked)="go()"></app-game-button>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,51 @@
+<main class="birthday-screen intro-screen">
+  <div class="intro-shell">
+    <section class="intro-hero animate-slide-down">
+      <div>
+        <div class="intro-badge">MISIÓN DE CUMPLEAÑOS DAMARIS</div>
+        <h1 class="intro-title">NIVEL<br>28</h1>
+        <p class="intro-subtitle">7 mundos. 7 juegos. Una cumpleañera legendaria.</p>
+      </div>
+      <div class="intro-stickers" aria-hidden="true">
+        <span>🎂</span>
+        <span>👑</span>
+        <span>💜</span>
+        <span>🌸</span>
+      </div>
+    </section>
+
+    <section class="intro-panel animate-slide-up">
+      @if (phase() === 0) {
+        <div class="intro-line intro-line-muted">Preparando la fiesta...</div>
+      }
+
+      @for (p of phases; track $index) {
+        @if (phase() > $index) {
+          @if ($index === 4) {
+            <div class="intro-line intro-line-gold animate-scale-in">{{ p }}</div>
+          } @else if ($index === 10) {
+            <div class="intro-line-big animate-scale-in">{{ p }}</div>
+          } @else if (p !== '') {
+            <div class="intro-line animate-fade-in" [class.intro-line-muted]="$index < 4 || $index === 6">{{ p }}</div>
+          }
+        }
+      }
+
+      @if (phase() >= 10) {
+        <div class="animate-fade-in">
+          <div class="intro-warning">
+            <strong>🎉 Invitacion especial</strong>
+            <p>Para desbloquear Level 28: 7 mundos, 7 juegos y una verificacion final.</p>
+            <p>Brillos, drama, risas y retos incluidos.</p>
+          </div>
+        </div>
+      }
+
+      @if (showButton()) {
+        <div class="intro-actions animate-slide-up" style="animation-delay: 0.35s; opacity: 0; animation-fill-mode: forwards;">
+          <app-game-button label="INICIAR" variant="mixed" [glow]="true" (clicked)="acceptChallenge()"></app-game-button>
+        </div>
+      }
+    </section>
+  </div>
+</main>

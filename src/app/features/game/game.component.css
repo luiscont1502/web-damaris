@@ -1,0 +1,9 @@
+:host { display: block; }
+
+.game-route-shell {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 10% 12%, rgba(255,255,255,0.28), transparent 12%),
+    radial-gradient(circle at 88% 10%, rgba(255,231,107,0.34), transparent 14%),
+    linear-gradient(160deg, #7440ff 0%, #9148ff 44%, #ee59d7 76%, #ff9bd8 100%);
+}

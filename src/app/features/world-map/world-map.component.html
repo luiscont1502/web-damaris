@@ -1,0 +1,50 @@
+<main class="mobile-page world-page">
+  <section class="page-hero">
+    <div>
+      <div class="app-pill">DAMARIS · NIVEL 27 → 28</div>
+      <h1>Mapa De La Fiesta</h1>
+      <p>{{ gameService.completedWorlds().length }} / 7 juegos completados</p>
+    </div>
+    <div class="score-card">
+      <span>Puntos</span>
+      <strong>{{ gameService.score() }}</strong>
+    </div>
+  </section>
+
+  <section class="world-grid" aria-label="Juegos disponibles">
+    @for (world of worlds; track world.id) {
+      <button
+        class="world-card"
+        [class.world-card-locked]="!isUnlocked(world)"
+        [class.world-card-complete]="getStatusLabel(world) === '✓ COMPLETED'"
+        (click)="selectWorld(world)"
+      >
+        <div class="world-card-top">
+          <span class="world-number">{{ world.id }}</span>
+          <span class="world-status">{{ getStatusLabel(world) === 'LOCKED' ? 'Bloqueado 🔒' : getStatusLabel(world) === 'AVAILABLE' ? 'Disponible' : 'Completado ✓' }}</span>
+        </div>
+        <div class="world-emoji">{{ world.emoji }}</div>
+        <h2>{{ world.gameTitle }}</h2>
+        <h3>{{ world.category }}</h3>
+        <p>{{ world.description }}</p>
+      </button>
+    }
+  </section>
+
+  @if (easterEggMessage()) {
+    <div class="toast-message">{{ easterEggMessage() }}</div>
+  }
+
+  @if (gameService.gameCompleted()) {
+    <div class="page-actions">
+      <button class="primary-action" (click)="goToResults()">Ver Gran Final 👑</button>
+    </div>
+  }
+
+  <footer class="page-footer">
+    @if (showResetConfirm()) {
+      <p>Toca otra vez para reiniciar.</p>
+    }
+    <button class="link-button" (click)="resetConfirm()">Reiniciar juego</button>
+  </footer>
+</main>
